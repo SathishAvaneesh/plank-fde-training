@@ -44,10 +44,10 @@ it, never on a page or layout. Fetch data in Server Components, not in client-si
 
 **One module reads `process.env`**
 
-Only `src/lib/env.ts` may read `process.env`. Everything else imports typed values from it. Create
-the file when the first environment variable is added. It validates each variable at startup and
-fails loudly if one is missing. Secrets never get the `NEXT_PUBLIC_` prefix, because Next.js
-inlines those into browser JavaScript. Document each variable in `.env.example`.
+Only `src/lib/config.ts` may read `process.env`. Everything else imports the typed `config` object
+from it. Variables Vercel sets (`VERCEL_*`) get a local fallback. Variables we must set ourselves
+are validated there and fail loudly if missing, and are documented in `.env.example`. Secrets
+never get the `NEXT_PUBLIC_` prefix, because Next.js inlines those into browser JavaScript.
 
 **Commits**
 
